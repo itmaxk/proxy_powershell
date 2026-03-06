@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proxy PowerShell</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h2>Proxy Settings</h2>
+
+      <div class="form-group">
+        <label for="profile-select">Profile</label>
+        <select id="profile-select">
+          <option value="">-- No profiles --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="profile-name">Profile Name</label>
+        <input type="text" id="profile-name" placeholder="My Proxy" />
+      </div>
+
+      <div class="button-group profile-actions">
+        <button id="btn-new-profile" class="btn btn-small">New</button>
+        <button id="btn-save-profile" class="btn btn-small btn-primary">Save</button>
+        <button id="btn-delete-profile" class="btn btn-small btn-danger">Delete</button>
+      </div>
+
+      <div class="form-group">
+        <label for="proxy-type">Type</label>
+        <select id="proxy-type">
+          <option value="socks5">SOCKS5</option>
+          <option value="http">HTTP</option>
+          <option value="https">HTTPS</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="proxy-host">Host</label>
+        <input type="text" id="proxy-host" placeholder="proxy.example.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="proxy-port">Port</label>
+        <input type="number" id="proxy-port" value="1080" min="1" max="65535" />
+      </div>
+
+      <div class="form-group">
+        <label for="proxy-username">Username</label>
+        <input type="text" id="proxy-username" placeholder="(optional)" />
+      </div>
+
+      <div class="form-group">
+        <label for="proxy-password">Password</label>
+        <input type="password" id="proxy-password" placeholder="(optional)" />
+      </div>
+
+      <div class="button-group">
+        <button id="btn-connect" class="btn btn-primary">Connect</button>
+        <button id="btn-disconnect" class="btn btn-danger" disabled>Disconnect</button>
+      </div>
+
+      <div id="ip-check-section">
+        <button id="btn-check-ip" class="btn btn-small">Check IP</button>
+        <div id="ip-results">
+          <div class="ip-row">
+            <span class="ip-label">Direct:</span>
+            <span id="ip-direct" class="ip-value">—</span>
+          </div>
+          <div class="ip-row">
+            <span class="ip-label">Proxy:</span>
+            <span id="ip-proxy" class="ip-value">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="status-bar">
+        <span id="status-indicator" class="indicator off"></span>
+        <span id="status-text">Disconnected</span>
+      </div>
+    </aside>
+
+    <main id="terminal-container"></main>
+  </div>
+
+  <script type="module" src="./index.ts"></script>
+</body>
+</html>
